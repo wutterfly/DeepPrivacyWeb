@@ -1,0 +1,11 @@
+.venv
+__pycache__
+*.pyc
+*.pyo
+.git
+.gitignore
+.dockerignore
+Dockerfile
+docker-compose.yml
+.claude
+data

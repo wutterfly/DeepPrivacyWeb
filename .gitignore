@@ -1,0 +1,9 @@
+# temp data output
+data/*
+!data/.gitkeep
+
+# python
+.venv/
+__pycache__/
+*.pyc
+*.pyo

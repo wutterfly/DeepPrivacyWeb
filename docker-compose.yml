@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - HF_HOME=/cache/huggingface
+    volumes:
+      - ./data:/app/data
+      - hf-cache:/cache/huggingface
+
+volumes:
+  hf-cache:

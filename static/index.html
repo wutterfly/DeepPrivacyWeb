@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Privacy Policy Analyzer</title>
+        <link rel="icon" type="image/svg+xml" href="/DeepPrivacyLogo.png" />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <div class="layout">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h1>Privacy Analyzer</h1>
+                </div>
+
+                <div class="submit-form card">
+                    <h2>Analyze a Policy</h2>
+                    <form id="analysisForm">
+                        <div class="field">
+                            <label for="nameInput">Name</label>
+                            <input
+                                type="text"
+                                id="nameInput"
+                                placeholder="e.g. OpenAI"
+                                required
+                            />
+                        </div>
+                        <div class="field">
+                            <label for="urlInput">URL</label>
+                            <input
+                                type="url"
+                                id="urlInput"
+                                placeholder="https://..."
+                                required
+                            />
+                        </div>
+                        <button type="submit" id="submitBtn">Analyze</button>
+                    </form>
+                    <div id="formStatus" class="form-status hidden"></div>
+                </div>
+
+                <div class="analyses-list">
+                    <h2>Previous Analyses</h2>
+                    <div id="analysesList">
+                        <p class="muted">Loading...</p>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="content">
+                <nav class="tabs">
+                    <button
+                        type="button"
+                        class="tab active"
+                        data-tab="overview"
+                    >
+                        Overview
+                    </button>
+                    <button type="button" class="tab" data-tab="analysis">
+                        Analysis
+                    </button>
+                    <button type="button" class="tab" data-tab="policy">
+                        Policy
+                    </button>
+                </nav>
+
+                <section class="tab-panel active" data-panel="overview">
+                    <div class="overview">
+                        <div class="logo-picker" id="logoPicker">
+                            <button
+                                type="button"
+                                class="logo-option active"
+                                data-logo="logo_policy.svg"
+                            >
+                                Policy
+                            </button>
+                            <button
+                                type="button"
+                                class="logo-option"
+                                data-logo="logo_car.png"
+                            >
+                                Car
+                            </button>
+                            <button
+                                type="button"
+                                class="logo-option"
+                                data-logo="logo_iot.svg"
+                            >
+                                IoT
+                            </button>
+                        </div>
+                        <div class="logo-stage">
+                            <img
+                                id="overviewLogo"
+                                class="overview-logo"
+                                src="logo_policy.svg"
+                                alt="Selected logo"
+                            />
+                            <div class="data-fly" id="dataFly"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section
+                    class="tab-panel"
+                    data-panel="analysis"
+                    id="mainContent"
+                >
+                    <div class="empty-state">
+                        <p>
+                            Select an analysis or submit a URL to get started.
+                        </p>
+                    </div>
+                </section>
+
+                <section
+                    class="tab-panel"
+                    data-panel="policy"
+                    id="policyContent"
+                >
+                    <div class="empty-state">
+                        <p>
+                            Select an analysis to view its annotated sentences.
+                        </p>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <div id="lightbox" class="lightbox hidden">
+            <div class="lightbox-toolbar">
+                <button type="button" data-zoom="out" title="Zoom out">
+                    &minus;
+                </button>
+                <button type="button" data-zoom="reset" title="Reset">
+                    Reset
+                </button>
+                <button type="button" data-zoom="in" title="Zoom in">
+                    &plus;
+                </button>
+                <button type="button" data-zoom="close" title="Close">
+                    &times;
+                </button>
+            </div>
+            <img id="lightboxImg" alt="Zoomed view" draggable="false" />
+        </div>
+
+        <script src="app.js"></script>
+    </body>
+</html>
