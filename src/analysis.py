@@ -33,7 +33,7 @@ def init_pipeline() -> None:
     if _pipeline is not None:
         return
 
-    set_logging(level=logging.INFO)
+    set_logging(level=logging.DEBUG)
 
     _pipeline = Pipeline(
         language=Language.EN,

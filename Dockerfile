@@ -1,11 +1,12 @@
-FROM python:3.14-slim
+FROM mcr.microsoft.com/playwright/python:v1.60.0-noble
 
 WORKDIR /app
 
 # git is required to install pip dependencies served from GitHub repos
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends git \
-    && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && \
+    apt-get install -y git && \
+    rm -rf /var/lib/apt/lists/*
+
 
 COPY requirements.txt .
 
@@ -18,7 +19,8 @@ RUN pip install --no-cache-dir "torch~=2.10.0" --index-url https://download.pyto
 
 RUN pip install --no-cache-dir -r requirements.txt
 
-RUN python -m playwright install --with-deps chromium
+RUN playwright install --with-deps chromium
+#RUN python -m playwright install chromium
 
 COPY ./app.py ./app.py
 
@@ -28,6 +30,10 @@ COPY ./static ./static
 
 RUN mkdir -p /data
 
+COPY start.sh start.sh
+
+RUN sed -i 's/\r//' start.sh && chmod +x start.sh
+
 EXPOSE 8000
 
-ENTRYPOINT ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["bash", "start.sh"]
